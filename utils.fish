@@ -46,7 +46,7 @@ end
 function asktry
     log "Command => `$BY$argv$RESET`"
     ask "Run?" || return 1
-    eval "$argv" || { elog "Command failed! Exiting." && return 1 }
+    command $argv || { elog "Command failed! Exiting." && return 1 }
     return $status
 end
 

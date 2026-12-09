@@ -1,6 +1,6 @@
 function rm
     if test (whoami) = root
-        echo "Sudo no worky with this function - run as normal user or prepend with /bin/"
+        echo "sudo no worky with this function - run as normal user or prepend with /bin/"
         return 1
     else
         set command /bin/rm
@@ -20,11 +20,7 @@ function rm
     end
 
     function delete
-        for file in $argv[3..]
-            set -a files \'$file\'
-        end
-        asktry $argv[1] $argv[2] --one-file-system "$files"
-        # asktry $argv --one-file-system
+        asktry $argv[1] $argv[2] --one-file-system $argv[3..]
         return $status
     end
 
@@ -44,11 +40,11 @@ function rm
     end
     if not test -z "$bad_files"
         ask "You don't have permission to delete these files: $bad_files. Use sudo?" || return 1
-        set command 'sudo /bin/rm'
+        set command 'sudo rm'
     end
 
     if ! set -q folders
-        delete $command "$argv_opts" $argv
+        delete $command $argv_opts $argv
         return $status
     end
 
@@ -70,5 +66,5 @@ function rm
     set count (math $total_files + (math (count $argv) - (count $folders)))
     echo
     wlog "About to delete $count file(s)!"
-    delete "$command" "$argv_opts" $argv
+    delete $command $argv_opts $argv
 end

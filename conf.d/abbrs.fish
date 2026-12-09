@@ -87,6 +87,7 @@ abbr df 'dysk -c+label,uuid'
 abbr reloadmenu 'update-desktop-database ~/.local/share/applications'
 abbr own 'sudo chown -R $USER:'
 abbr eject 'udisksctl power-off -b'
+abbr run-sandboxed 'firejail --private'
 alias klogout="qdbus6 org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt.promptLogout"
 alias klogout-force="qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout"
 alias kshutdown="qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptShutDown"
@@ -174,13 +175,13 @@ else if string match -q $distro alpine
     abbr s 'apk search'
 else if string match -q $distro gentoo
     abbr i 'sudo emerge -a --noreplace'
-    abbr r 'echo "Use rd to deselect them, then rr to depclean."'
+    alias r='echo "Use rd to deselect them, then rr to depclean."'
     abbr rd 'sudo emerge --deselect'
     abbr rr 'sudo EMERGE_DEFAULT_OPTS='' emerge -ca'
     abbr s 'eix'
     abbr u 'read -P "You should sync (um) first also dont forget to snapshot!!!" && sudo emerge --ask --update --deep --changed-use --binpkg-respect-use=y @world && echo "Remember to depclean!"'
     abbr um 'sudo EMERGE_DEFAULT_OPTS="" emerge --sync --quiet'
     abbr ratemirrors 'sudo mirrorselect -s3 -b10 -D -c "United Kingdom"'
-    alias uextra='kitty go-global-update & kitty cargo install-update -a & kitty flatpak update -y & kitty distrobox upgrade --all & wait'
+    alias uextra='kitty go-global-update & kitty cargo install-update -a & kitty flatpak update -y & wait'
 end
 end
