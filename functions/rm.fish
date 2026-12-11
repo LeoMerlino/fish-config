@@ -47,7 +47,7 @@ function rm
     end
     test "$argv_opts" = "" || set -a command "$argv_opts"
     if ! set -q folders
-        delete "$command" -- $argv
+        delete $command -- $argv
         return $status
     end
 
@@ -69,5 +69,5 @@ function rm
     set count (math $total_files + (math (count $argv) - (count $folders)))
     echo
     wlog "About to delete $count file(s)!"
-    delete "$command" -- $argv
+    delete $command -- $argv
 end
