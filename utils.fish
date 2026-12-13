@@ -34,7 +34,7 @@ function try
 end
 
 function ask
-    read search -P $BW"$argv"$BW" "[{$BG}y{$BW}/{$BR}N{$BW}]$BB" "➜$BC" "
+    read search -P $BW"$argv"$BW" "[{$BG}y{$BW}/{$BR}N{$BW}]$BB" "➜$BC"  "
     switch (string lower "$search")
         case y
             return 0

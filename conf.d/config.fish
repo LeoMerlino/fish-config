@@ -4,21 +4,17 @@ if status is-interactive
 set -g fish_key_bindings fish_hybrid_key_bindings
 
 function upgrade
-    if ! test -e /tmp/mirrorsdone
-        sudo cachyos-rate-mirrors &
-        touch /tmp/mirrorsdone
-    end
-    go-global-update &
-    cargo install-update -a &
-    flatpak update -y
+    kitty go-global-update &
+    kitty cargo install-update -a &
+    kitty flatpak update -y &
     if /bin/pacman -Qu | grep -q plasma
         set rebuild true
     end
-    wait
     paru -Syu --batchinstall --cleanafter
     if set -q rebuild
         paru -S --rebuild --noconfirm --quiet kwin-effects-glass-git
     end
+    wait
 end
 
 function upgradeunattended

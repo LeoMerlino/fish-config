@@ -140,6 +140,8 @@ end
 
 if string match -q $distro arch
     abbr i 'paru -Sy --needed'
+    abbr it 'paru -Sy --needed --asdeps'
+    abbr s 'paru -Ss'
     abbr u 'upgrade'
     abbr um 'paru -Sy'
     abbr r 'paru -Rncs'
