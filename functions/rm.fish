@@ -23,7 +23,7 @@ function rm
         set command $argv[1]
         set -e argv[1]
         argparse -u -- $argv
-        asktry $command $argv_opts --one-file-system -- $argv
+        asktry $sudo $command $argv_opts --one-file-system -- $argv
         return $status
     end
 
@@ -43,7 +43,7 @@ function rm
     end
     if not test -z "$bad_files"
         ask "You don't have permission to delete these files: $bad_files. Use sudo?" || return 1
-        set command 'sudo rm'
+        set -gx sudo sudo
     end
     test "$argv_opts" = "" || set -a command "$argv_opts"
     if ! set -q folders
