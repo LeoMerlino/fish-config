@@ -12,6 +12,6 @@ function _tide_item_mam
     set ratio (query '(.ratio * 100) / 100')
     set points (query '.seedbonus')
     set cheese (query '.wedges')
-    echo -n "$BB $ratio$BGR - $BG󰫢 $points$BGR - $BY $cheese "
+    echo -n $BGR"[ $BB $ratio$BGR - $BG󰫢 $points$BGR - $BY $cheese$BGR ]"
     functions -e update query
 end
