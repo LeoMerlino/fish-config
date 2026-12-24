@@ -106,7 +106,7 @@ SETUVAR tide_prompt_color_frame_and_connection:6C6C6C
 SETUVAR tide_prompt_color_separator_same_color:949494
 SETUVAR tide_prompt_icon_connection:\x20
 SETUVAR tide_prompt_min_cols:34
-SETUVAR tide_prompt_pad_items:false
+SETUVAR tide_prompt_pad_items:true
 SETUVAR tide_prompt_transient_enabled:true
 SETUVAR tide_pulumi_bg_color:normal
 SETUVAR tide_pulumi_color:F7BF2A
